@@ -160,7 +160,7 @@ public class ImageFolderClipBoardWriter {
 			int y = 0;
 
 			frame.getContentPane().add(buildFileChooser(
-					"Select Output Path",
+					"Select Folder With Images",
 					SwingConstants.CENTER,
 					SwingConstants.LEFT,
 					0,
