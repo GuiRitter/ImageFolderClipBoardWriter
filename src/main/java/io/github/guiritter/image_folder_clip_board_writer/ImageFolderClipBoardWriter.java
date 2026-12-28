@@ -28,6 +28,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JProgressBar;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 import io.github.guiritter.graphical_user_interface.FileChooserResponse;
 
@@ -144,36 +145,38 @@ public class ImageFolderClipBoardWriter {
 	public static void main(String args[]) {
 		out.println("Image Folder ClipBoard Writer");
 
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.getContentPane().setLayout(new GridBagLayout());
+		SwingUtilities.invokeLater(() -> {
+			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+			frame.getContentPane().setLayout(new GridBagLayout());
 
-		int y = 0;
+			int y = 0;
 
-		frame.getContentPane().add(buildFileChooser(
-				"Select Output Path",
-				SwingConstants.CENTER,
-				SwingConstants.LEFT,
-				0,
-				JFileChooser.DIRECTORIES_ONLY,
-				(FileChooserResponse response) -> treatSelectedFile(response)
-		), buildGBC(y++, FULL_PADDING, HALF_PADDING));
+			frame.getContentPane().add(buildFileChooser(
+					"Select Output Path",
+					SwingConstants.CENTER,
+					SwingConstants.LEFT,
+					0,
+					JFileChooser.DIRECTORIES_ONLY,
+					(FileChooserResponse response) -> treatSelectedFile(response)
+			), buildGBC(y++, FULL_PADDING, HALF_PADDING));
 
-		imageFileComboBox.addActionListener(ImageFolderClipBoardWriter::comboBoxActionPerformed);
-		frame.getContentPane().add(buildLabelledComponent(
-				"Image File",
-				imageFileComboBox,
-				SwingConstants.CENTER,
-				SwingConstants.LEFT,
-				0
-		), buildGBC(y++, HALF_PADDING, HALF_PADDING));
+			imageFileComboBox.addActionListener(ImageFolderClipBoardWriter::comboBoxActionPerformed);
+			frame.getContentPane().add(buildLabelledComponent(
+					"Image File",
+					imageFileComboBox,
+					SwingConstants.CENTER,
+					SwingConstants.LEFT,
+					0
+			), buildGBC(y++, HALF_PADDING, HALF_PADDING));
 
-		frame.getContentPane().add(progressBar, buildGBC(y++, HALF_PADDING, HALF_PADDING));
+			frame.getContentPane().add(progressBar, buildGBC(y++, HALF_PADDING, HALF_PADDING));
 
-		copyNextButton.addActionListener((ActionEvent event) -> copyNext());
-		frame.getContentPane().add(copyNextButton, buildGBC(y++, HALF_PADDING, FULL_PADDING));
+			copyNextButton.addActionListener((ActionEvent event) -> copyNext());
+			frame.getContentPane().add(copyNextButton, buildGBC(y++, HALF_PADDING, FULL_PADDING));
 
-		frame.setVisible(true);
-		frame.pack();
-		frame.setLocationRelativeTo(null);
+			frame.setVisible(true);
+			frame.pack();
+			frame.setLocationRelativeTo(null);
+		});
 	}
 }
