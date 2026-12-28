@@ -133,9 +133,13 @@ public class ImageFolderClipBoardWriter {
 
 		var selectedFile = response.selectedFile;
 
-		file.set(selectedFile);
-
 		var fileList = selectedFile.listFiles();
+
+		if (fileList.length < 1) {
+			return;
+		}
+
+		file.set(selectedFile);
 
 		var fileNameList = Arrays.stream(fileList).map(File::getName).toArray(String[]::new);
 
