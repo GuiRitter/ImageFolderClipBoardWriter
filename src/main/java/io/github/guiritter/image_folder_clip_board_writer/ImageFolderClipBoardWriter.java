@@ -125,25 +125,25 @@ public class ImageFolderClipBoardWriter {
 
 	private static void treatSelectedFile(FileChooserResponse response) {
 		if (
-			(response.state == JFileChooser.APPROVE_OPTION)
-			&& (response.selectedFile != null)
+			(response.state != JFileChooser.APPROVE_OPTION)
+			|| (response.selectedFile == null)
 		) {
-			var selectedFile = response.selectedFile;
-
-			file.set(selectedFile);
-
-			var fileList = selectedFile.listFiles();
-
-			var fileNameList = Arrays.stream(fileList).map(File::getName).toArray(String[]::new);
-
-			imageFileComboBox.setModel(new DefaultComboBoxModel<>(fileNameList));
-
-			progressBar.setMaximum(fileList.length - 1);
-			progressBar.setValue(0);
-			progressBar.setIndeterminate(false);
-		} else {
-			file.set(null);
+			return;
 		}
+
+		var selectedFile = response.selectedFile;
+
+		file.set(selectedFile);
+
+		var fileList = selectedFile.listFiles();
+
+		var fileNameList = Arrays.stream(fileList).map(File::getName).toArray(String[]::new);
+
+		imageFileComboBox.setModel(new DefaultComboBoxModel<>(fileNameList));
+
+		progressBar.setMaximum(fileList.length - 1);
+		progressBar.setValue(0);
+		progressBar.setIndeterminate(false);
 	}
 
 	public static void main(String args[]) {
