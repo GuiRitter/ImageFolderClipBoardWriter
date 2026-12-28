@@ -5,7 +5,7 @@
 
 	<groupId>io.github.guiritter</groupId>
 	<artifactId>image-folder-clip-board-writer</artifactId>
-	<version>1.0.1</version>
+	<version>1.0.2</version>
 	<packaging>jar</packaging>
 
 	<name>Image Folder ClipBoard Writer</name>

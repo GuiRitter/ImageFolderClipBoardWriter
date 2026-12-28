@@ -86,6 +86,10 @@ public class ImageFolderClipBoardWriter {
 	 * TODO: treat the folder also having files other than images
 	 */
 	private static void copyNext() {
+		if (file.get() == null) {
+			return;
+		}
+
 		var selectedIndexOld = imageFileComboBox.getSelectedIndex();
 		var selectedIndexNew = selectedIndexOld + 1;
 		var itemCount = imageFileComboBox.getItemCount();
